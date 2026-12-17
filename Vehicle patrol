@@ -1,0 +1,107 @@
+
+class Vehicle {
+    String regNo;
+    String brand;
+    double rentPerDay;
+
+    // Default constructor
+    Vehicle() {
+        System.out.println("Vehicle default constructor called");
+        regNo = "Not Assigned";
+        brand = "Unknown";
+        rentPerDay = 0;
+    }
+
+    // Parameterized constructor
+    Vehicle(String regNo, String brand, double rentPerDay) {
+        System.out.println("Vehicle parameterized constructor called");
+        this.regNo = regNo;
+        this.brand = brand;
+        this.rentPerDay = rentPerDay;
+    }
+
+    // Copy constructor
+    Vehicle(Vehicle v) {
+        System.out.println("Vehicle copy constructor called");
+        regNo = v.regNo;
+        brand = v.brand;
+        rentPerDay = v.rentPerDay;
+    }
+}
+
+class Car extends Vehicle {
+    int seats;
+    boolean ac;
+
+    // Default constructor
+    Car() {
+        super();
+        System.out.println("Car default constructor called");
+        seats = 0;
+        ac = false;
+    }
+
+    // Parameterized constructor
+    Car(String regNo, String brand, double rent,
+        int seats, boolean ac) {
+
+        super(regNo, brand, rent);
+        System.out.println("Car parameterized constructor called");
+
+        this.seats = seats;
+        this.ac = ac;
+    }
+
+    // Copy constructor
+    Car(Car c) {
+        super(c);
+        System.out.println("Car copy constructor called");
+
+        seats = c.seats;
+        ac = c.ac;
+    }
+
+    // Calculate rent
+    double calculateRent(int n) {
+        double total = rentPerDay * n;
+
+        if (ac) {
+            total = total + (total * 10 / 100);
+        }
+
+        return total;
+    }
+
+    void display() {
+        System.out.println("Registration Number: " + regNo);
+        System.out.println("Brand: " + brand);
+        System.out.println("Rent per day: " + rentPerDay);
+        System.out.println("Seats: " + seats);
+        System.out.println("AC: " + ac);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        // Fully specified car
+        System.out.println("1. Fully Specified Car");
+        Car c1 = new Car("TN01AB1234", "Toyota", 2000, 5, true);
+
+        // Placeholder car
+        System.out.println("\n2. Placeholder Car");
+        Car c2 = new Car();
+
+        // Copy existing car for new branch
+        System.out.println("\n3. Copy Car");
+        Car c3 = new Car(c1);
+
+        // Display details
+        System.out.println("\nCar Details:");
+        c1.display();
+
+        // Calculate rent for 3 days
+        System.out.println("\nRent Calculation:");
+        System.out.println("Total Rent: " + c1.calculateRent(3));
+    }
+}
