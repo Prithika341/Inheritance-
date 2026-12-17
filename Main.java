@@ -1,12 +1,20 @@
 
-class Student {
-    Student() {
-        System.out.println("Default Constructor Called");
+class Animal {
+    void sound() {
+        System.out.println("Animal makes sound");
+    }
+}
+
+class Dog extends Animal {
+    @Override
+    void sound() {
+        System.out.println("Dog barks");
     }
 }
 
 public class Main {
     public static void main(String[] args) {
-        Student s = new Student();
+        Dog d = new Dog();
+        d.sound();
     }
 }
